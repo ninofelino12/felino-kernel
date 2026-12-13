@@ -19,6 +19,13 @@ if [ -f /opt/nino-apps/packages.txt ]; then
   fi
 fi
 
+# Artefak .deb dari repository aplikasi.
+# Letakkan paket di artifacts/ pada repo GitHub aplikasi.
+if find /opt/nino-apps/artifacts -type f -name '*.deb' -print -quit 2>/dev/null | grep -q .; then
+  find /opt/nino-apps/artifacts -type f -name '*.deb' -print0 | xargs -0 -r dpkg -i || true
+  apt-get -f install -y
+fi
+
 if [ -x /opt/nino-apps/install.sh ]; then
   /opt/nino-apps/install.sh
 fi

@@ -68,4 +68,20 @@ Untuk kembali ke terminal, tutup Chrome atau tekan `Ctrl+Alt+F1`.
 
 ## Format repository GitHub aplikasi
 
-Repository aplikasi harus memiliki `packages.txt` dengan satu nama paket Debian per baris, serta `install.sh` opsional yang executable. `install.sh` dijalankan sebagai root di dalam filesystem image, jadi hanya gunakan repository yang dipercaya. Pin repository distro dan aplikasi ke tag atau commit tetap untuk build yang reproducible.
+Ada tiga lokasi untuk daftar atau artefak aplikasi:
+
+1. `config/package-lists/nino.list.chroot` untuk paket bawaan distro.
+2. `packages.txt` di root repository aplikasi GitHub untuk nama paket Debian dari repository APT.
+3. `artifacts/*.deb` di repository aplikasi untuk paket `.deb` milik Anda.
+
+Contoh struktur repository aplikasi:
+
+```text
+nino-apps/
+├── packages.txt
+├── artifacts/
+│   └── aplikasi-kustom_1.0.0_amd64.deb
+└── install.sh
+```
+
+`install.sh` bersifat opsional, executable, dan dijalankan sebagai root di dalam filesystem image. Karena itu, hanya gunakan repository yang dipercaya. Pin repository distro dan aplikasi ke tag atau commit tetap untuk build yang reproducible.
