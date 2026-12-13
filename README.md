@@ -85,3 +85,19 @@ nino-apps/
 ```
 
 `install.sh` bersifat opsional, executable, dan dijalankan sebagai root di dalam filesystem image. Karena itu, hanya gunakan repository yang dipercaya. Pin repository distro dan aplikasi ke tag atau commit tetap untuk build yang reproducible.
+
+## Membuat daftar semua artefak
+
+Simpan binary Go, paket `.deb`, arsip, atau artefak lain di folder `artifacts/`, lalu buat manifest:
+
+```bash
+./scripts/list-artifacts.sh artifacts artifacts.manifest
+```
+
+Manifest berisi path, ukuran byte, SHA-256, dan tipe file. Contoh hasil:
+
+```text
+# path  size_bytes  sha256  type
+artifacts/felino-app  8421376  ...  ELF 64-bit LSB pie executable
+artifacts/felino_1.0.0_amd64.deb  1234567  ...  Debian binary package
+```
