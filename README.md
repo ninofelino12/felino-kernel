@@ -74,6 +74,21 @@ Image memasang ekstensi **Secure Shell** Chrome secara otomatis melalui kebijaka
 chrome-ssh
 ```
 
+Untuk langsung membuka target tertentu:
+
+```bash
+chrome-ssh admin@server.example.com:22
+```
+
+Atau tetapkan target melalui environment variable:
+
+```bash
+export FELINO_SSH_TARGET=admin@server.example.com:22
+chrome-ssh
+```
+
+Format ini membuka direct link Secure Shell `chrome-extension://...#user@host:port`. Password tidak pernah disimpan di skrip; masukkan password pada prompt Secure Shell atau gunakan SSH key.
+
 Browser biasa tetap dapat digunakan dengan `chrome-gui`. SSH native juga tersedia langsung dari terminal:
 
 ```bash

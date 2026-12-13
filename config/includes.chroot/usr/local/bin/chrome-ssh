@@ -1,12 +1,33 @@
 #!/bin/sh
 set -eu
 
+EXT_ID='iodihamcpbpeioajjeobimgagajmlibd'
+
 if [ "$(id -u)" -eq 0 ]; then
   echo "Jalankan chrome-ssh sebagai pengguna biasa, bukan root." >&2
   exit 1
 fi
 
+if [ "$#" -gt 1 ]; then
+  echo "Pemakaian: chrome-ssh [user@host[:port]]" >&2
+  exit 1
+fi
+
+target="${1:-${FELINO_SSH_TARGET:-}}"
+if [ -n "$target" ]; then
+  # Batasi karakter agar argumen tidak dapat menyisipkan URL/opsi Chrome.
+  case "$target" in
+    *[!A-Za-z0-9._@:-]*)
+      echo "Target harus berbentuk user@host atau user@host:port." >&2
+      exit 1
+      ;;
+  esac
+  app_url="chrome-extension://${EXT_ID}/html/nassh.html#${target}"
+else
+  app_url="chrome-extension://${EXT_ID}/html/nassh.html"
+fi
+
 exec google-chrome-stable \
   --no-first-run \
   --ozone-platform=x11 \
-  --app='chrome-extension://iodihamcpbpeioajjeobimgagajmlibd/html/nassh.html'
+  --app="$app_url"
