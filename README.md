@@ -66,6 +66,22 @@ chrome-gui
 
 Untuk kembali ke terminal, tutup Chrome atau tekan `Ctrl+Alt+F1`.
 
+## Browser dan SSH bersamaan
+
+Image memasang ekstensi **Secure Shell** Chrome secara otomatis melalui kebijakan Chrome. Setelah masuk ke GUI, ekstensi dapat dibuka dengan:
+
+```bash
+chrome-ssh
+```
+
+Browser biasa tetap dapat digunakan dengan `chrome-gui`. SSH native juga tersedia langsung dari terminal:
+
+```bash
+ssh user@server
+```
+
+Dengan layout TTY ini, gunakan `Ctrl+Alt+F1` untuk terminal utama dan `Ctrl+Alt+F7` untuk kembali ke sesi grafis jika diperlukan. Secure Shell menggunakan ID ekstensi Chrome Web Store `iodihamcpbpeioajjeobimgagajmlibd`.
+
 ## Format repository GitHub aplikasi
 
 Ada tiga lokasi untuk daftar atau artefak aplikasi:
