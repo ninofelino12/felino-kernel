@@ -1,0 +1,12 @@
+sudo
+curl
+ca-certificates
+git
+openssh-client
+xorg
+openbox
+xinit
+xterm
+wget
+unzip
+fonts-liberation

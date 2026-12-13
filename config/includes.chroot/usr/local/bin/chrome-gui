@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+if [ "$(id -u)" -eq 0 ]; then
+  echo "Jalankan chrome-gui sebagai pengguna biasa, bukan root." >&2
+  exit 1
+fi
+
+if ! command -v google-chrome-stable >/dev/null 2>&1; then
+  echo "Google Chrome belum terpasang di image ini." >&2
+  exit 1
+fi
+
+exec startx /usr/local/bin/chrome-session -- :0 vt1

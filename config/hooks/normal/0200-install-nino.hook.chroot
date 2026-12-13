@@ -1,0 +1,39 @@
+#!/bin/sh
+set -eu
+
+export DEBIAN_FRONTEND=noninteractive
+
+apt-get update
+apt-get install -y --no-install-recommends sudo gnupg wget ca-certificates
+
+# Google Chrome stable, satu-satunya aplikasi GUI pengguna.
+wget -qO /tmp/google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+apt-get install -y /tmp/google-chrome.deb
+rm -f /tmp/google-chrome.deb
+
+# Paket yang dinyatakan oleh repository aplikasi.
+if [ -f /opt/nino-apps/packages.txt ]; then
+  sed -e 's/#.*//' -e '/^[[:space:]]*$/d' /opt/nino-apps/packages.txt > /tmp/nino-packages.txt
+  if [ -s /tmp/nino-packages.txt ]; then
+    xargs -r apt-get install -y --no-install-recommends < /tmp/nino-packages.txt
+  fi
+fi
+
+if [ -x /opt/nino-apps/install.sh ]; then
+  /opt/nino-apps/install.sh
+fi
+
+useradd -m -s /bin/bash nino || true
+usermod -aG sudo,audio,video,plugdev nino
+printf 'nino ALL=(ALL) NOPASSWD: ALL\n' > /etc/sudoers.d/nino
+chmod 0440 /etc/sudoers.d/nino
+
+# Login otomatis ke TTY pertama; GUI tetap opt-in lewat chrome-gui.
+mkdir -p /etc/systemd/system/getty@tty1.service.d
+cat > /etc/systemd/system/getty@tty1.service.d/autologin.conf <<'EOF'
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty --autologin nino --noclear %I $TERM
+EOF
+
+rm -rf /var/lib/apt/lists/* /tmp/nino-packages.txt
