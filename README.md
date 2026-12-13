@@ -33,6 +33,22 @@ cp config.env.example config.env
 
 ISO akan dibuat di `build/nino-live-amd64.hybrid.iso`.
 
+## Mengambil kernel Debian dan paket dasar
+
+Untuk menyiapkan host build sekaligus mengunduh kernel Debian dan paket dasar ke cache lokal:
+
+```bash
+sudo ./scripts/bootstrap-debian-build.sh
+```
+
+Secara default skrip memakai Debian `bookworm` dan arsitektur `amd64`. Nilai dapat diubah:
+
+```bash
+sudo DEBIAN_SUITE=bookworm ARCH=amd64 ./scripts/bootstrap-debian-build.sh
+```
+
+Hasil unduhan berada di `artifacts/debian-packages/<suite>/<arch>/`. Skrip hanya mengunduh file `.deb`; paket tidak dipasang ke host kecuali toolchain build yang diperlukan.
+
 ## Uji cepat
 
 Di VM (contoh QEMU):
