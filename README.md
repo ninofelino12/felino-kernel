@@ -17,7 +17,7 @@ Distro Linux minimalis berbasis Debian Live untuk perangkat x86_64.
 - Pengguna live: `nino`.
 - Repository aplikasi default: `https://github.com/REPLACE-ME/nino-apps.git`.
 
-Ganti nilai tersebut di `config.env` sebelum build.
+Ganti nilai tersebut di `config.env` sebelum build. Source code aplikasi tidak perlu berada di repository ini.
 
 ## Build
 
@@ -27,7 +27,7 @@ Build image membutuhkan Linux dengan akses root, `live-build`, `debootstrap`, `x
 sudo apt-get update
 sudo apt-get install -y live-build debootstrap xorriso curl git ca-certificates
 cp config.env.example config.env
-# edit config.env dan isi APPS_REPO_URL
+# edit config.env bila ingin memakai packages.txt/install.sh dari repo aplikasi terpisah
 ./build.sh
 ```
 
@@ -85,6 +85,17 @@ nino-apps/
 ```
 
 `install.sh` bersifat opsional, executable, dan dijalankan sebagai root di dalam filesystem image. Karena itu, hanya gunakan repository yang dipercaya. Pin repository distro dan aplikasi ke tag atau commit tetap untuk build yang reproducible.
+
+### Artefak dari URL repository aplikasi
+
+Untuk menjaga source code tetap di repository terpisah, isi `config/artifacts.txt` hanya dengan URL release artefak dan SHA-256-nya:
+
+```text
+binary|https://github.com/ORG/felino-app/releases/download/v1.0.0/felino-app-linux-amd64|SHA256_64_HEX|/usr/local/bin/felino-app
+deb|https://github.com/ORG/felino-app/releases/download/v1.0.0/felino-app_1.0.0_amd64.deb|SHA256_64_HEX|
+```
+
+`binary` dipasang sebagai executable pada `install_path`, sedangkan `deb` dipasang dengan `dpkg`. URL wajib HTTPS dan SHA-256 wajib diisi. Build akan mengunduh serta memverifikasi artefak sebelum memasukkannya ke ISO.
 
 ## Membuat daftar semua artefak
 

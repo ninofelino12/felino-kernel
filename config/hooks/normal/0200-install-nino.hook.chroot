@@ -26,6 +26,21 @@ if find /opt/nino-apps/artifacts -type f -name '*.deb' -print -quit 2>/dev/null 
   apt-get -f install -y
 fi
 
+# Artefak remote yang didefinisikan di config/artifacts.txt pada host build.
+if [ -f /opt/felino-artifacts/manifest.txt ]; then
+  while IFS='|' read -r type local_file install_path; do
+    case "$type" in
+      ''|'#'*) continue ;;
+      deb) dpkg -i "$local_file" || true ;;
+      binary)
+        install -D -m 0755 "$local_file" "$install_path"
+        ;;
+      *) echo "Tipe artefak tidak dikenal: $type" >&2; exit 1 ;;
+    esac
+  done < /opt/felino-artifacts/manifest.txt
+  apt-get -f install -y
+fi
+
 if [ -x /opt/nino-apps/install.sh ]; then
   /opt/nino-apps/install.sh
 fi

@@ -1,0 +1,8 @@
+# type|url|sha256|install_path
+# type: binary atau deb
+# Untuk binary, install_path wajib berupa path absolut, contoh /usr/local/bin/felino-app.
+# Untuk deb, install_path boleh dikosongkan.
+#
+# Contoh:
+# binary|https://github.com/ORG/felino-app/releases/download/v1.0.0/felino-app-linux-amd64|SHA256_64_HEX|/usr/local/bin/felino-app
+# deb|https://github.com/ORG/felino-app/releases/download/v1.0.0/felino-app_1.0.0_amd64.deb|SHA256_64_HEX|
